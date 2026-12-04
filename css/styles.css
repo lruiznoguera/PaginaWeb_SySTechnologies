@@ -1,0 +1,97 @@
+/* ==========================================
+1. Variables
+========================================== */
+:root {
+    /* Colores */
+    --color-primario: #012e5e;
+    --color-primario-claro: #1d5a9e;
+    --color-acento: #f2a900;
+    --color-texto: #1f2933;
+    --color-fondo-alt: #f3f6fa;
+    --color-blanco: #ffffff;
+
+    /* Tipografía */
+    --fuente-titulos: "Montserrat", sans-serif;
+    --fuente-texto: "Open Sans", sans-serif;
+}
+
+/* ==========================================
+2. Base
+========================================== */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+body {
+    font-family: var(--fuente-texto);
+    color: var(--color-blanco);
+    background-color: var(--color-primario);
+    line-height: 1.6;
+    position: relative;
+}
+
+a {
+    color: var(--color-blanco);
+}
+
+a:hover {
+    color: var(--color-acento);
+}
+
+h1,
+h2,
+h3 {
+    font-family: var(--fuente-titulos);
+    color: var(--color-blanco);
+    line-height: 1.2;
+}
+
+/* ==========================================
+3. Marca de agua (logo de fondo)
+========================================== */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image: url("../assets/img/logo.svg");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 60%;
+    /* El logo es azul: lo volvemos blanco para que contraste con el fondo azul */
+    filter: brightness(0) invert(1);
+    opacity: 0.08;
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* ==========================================
+4. Secciones
+========================================== */
+.seccion1 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    text-align: center;
+    padding: 0 20px;
+}
+
+/* ==========================================
+5. Responsive
+========================================== */
+@media (min-width: 1024px) {
+    body::before {
+        background-size: 35%;
+    }
+}
