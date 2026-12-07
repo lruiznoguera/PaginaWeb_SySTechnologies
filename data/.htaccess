@@ -1,0 +1,2 @@
+# Impide que los mensajes guardados se puedan descargar desde el navegador
+Require all denied
