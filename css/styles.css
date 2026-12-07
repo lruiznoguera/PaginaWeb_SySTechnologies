@@ -358,7 +358,57 @@ body::before {
 }
 
 /* ==========================================
-7. Responsive
+7. Página Acerca de
+========================================== */
+.acerca {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 60px 20px 80px;
+}
+
+.acerca__bloque {
+    margin-bottom: 48px;
+}
+
+.acerca__bloque h1,
+.acerca__bloque h2 {
+    margin-bottom: 16px;
+}
+
+.acerca__bloque p {
+    margin-bottom: 12px;
+}
+
+.creditos {
+    padding: 32px;
+    border-radius: 14px;
+    background-color: rgba(255, 255, 255, 0.06);
+    border-left: 4px solid var(--color-acento);
+}
+
+.creditos__lista div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.creditos__lista dt {
+    flex: 0 0 200px;
+    font-family: var(--fuente-titulos);
+    font-weight: 600;
+    color: var(--color-acento);
+}
+
+.creditos__pie {
+    margin-top: 20px;
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+/* ==========================================
+8. Responsive
 ========================================== */
 @media (min-width: 1024px) {
     body::before {
