@@ -57,7 +57,112 @@ h3 {
 }
 
 /* ==========================================
-3. Marca de agua (logo de fondo)
+3. Encabezado y menú de navegación
+========================================== */
+.encabezado {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 40px;
+    background-color: var(--color-primario);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+}
+
+.marca {
+    font-family: var(--fuente-titulos);
+    font-size: 1.25rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.menu {
+    display: flex;
+    gap: 32px;
+}
+
+.menu a {
+    font-family: var(--fuente-titulos);
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+/* Botón hamburguesa: oculto en pantallas grandes */
+.menu-boton {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 40px;
+    height: 40px;
+    padding: 8px;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.menu-boton span {
+    display: block;
+    height: 3px;
+    border-radius: 2px;
+    background-color: var(--color-blanco);
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+/* Las tres rayas se convierten en una X al abrir el menú */
+.menu-boton[aria-expanded="true"] span:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+}
+
+.menu-boton[aria-expanded="true"] span:nth-child(2) {
+    opacity: 0;
+}
+
+.menu-boton[aria-expanded="true"] span:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+}
+
+@media (max-width: 768px) {
+    .encabezado {
+        padding: 12px 20px;
+    }
+
+    .menu-boton {
+        display: flex;
+    }
+
+    /* El menú se despliega debajo del encabezado */
+    .menu {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        gap: 0;
+        background-color: var(--color-primario);
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+        max-height: 0;
+        overflow: hidden;
+        visibility: hidden;
+        transition: max-height 0.3s ease, visibility 0.3s;
+    }
+
+    .menu.abierto {
+        max-height: 300px;
+        visibility: visible;
+    }
+
+    .menu a {
+        padding: 14px 20px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+}
+
+/* ==========================================
+4. Marca de agua (logo de fondo)
 ========================================== */
 body::before {
     content: "";
@@ -75,7 +180,7 @@ body::before {
 }
 
 /* ==========================================
-4. Secciones
+5. Secciones
 ========================================== */
 .seccion1 {
     display: flex;
@@ -149,7 +254,7 @@ body::before {
 }
 
 /* ==========================================
-5. Responsive
+6. Responsive
 ========================================== */
 @media (min-width: 1024px) {
     body::before {
