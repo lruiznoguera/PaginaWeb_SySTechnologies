@@ -82,9 +82,70 @@ body::before {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    min-height: 100vh;
+    min-height: 55vh;
     text-align: center;
-    padding: 0 20px;
+    padding: 60px 20px 30px;
+}
+
+/* Carrusel de fotos: se desplaza solo, se pausa y amplía la foto al pasar el puntero */
+.carrusel {
+    overflow: hidden;
+    padding: 40px 0 60px;
+}
+
+.carrusel__pista {
+    display: flex;
+    gap: 24px;
+    width: max-content;
+    list-style: none;
+    animation: desplazar 40s linear infinite;
+}
+
+.carrusel:hover .carrusel__pista {
+    animation-play-state: paused;
+}
+
+.carrusel__item {
+    flex: 0 0 auto;
+    width: 280px;
+    height: 200px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.carrusel__item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.carrusel__item:hover {
+    transform: scale(1.15);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.5);
+    position: relative;
+    z-index: 1;
+}
+
+/* La pista tiene las fotos duplicadas (ver main.js): moverla la mitad da un ciclo sin saltos */
+@keyframes desplazar {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(calc(-50% - 12px));
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .carrusel {
+        overflow-x: auto;
+    }
+
+    .carrusel__pista {
+        animation: none;
+    }
 }
 
 /* ==========================================
